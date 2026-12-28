@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-126 -126 252 252">
+  <defs>
+    <linearGradient id="metal" x1="0" x2="0.7" y2="1">
+      <stop stop-color="#958573"/><stop offset=".23" stop-color="#efe2c9"/>
+      <stop offset=".56" stop-color="#ac9e89"/><stop offset=".78" stop-color="#efe0c3"/><stop offset="1" stop-color="#aa9275"/>
+    </linearGradient>
+    <g id="hole">
+      <path d="M-25 -59 Q-42 -89 -17 -96 Q0 -101 17 -96 Q42 -89 25 -59 L16 -43 Q0 -23 -16 -43Z" fill="#151511" stroke="#766e60" stroke-width="3"/>
+      <circle cx="0" cy="-109" r="2.7" fill="#514739"/>
+    </g>
+  </defs>
+  <circle r="123" fill="#151513" stroke="#cabc9f" stroke-width="2"/>
+  <circle r="117" fill="url(#metal)" stroke="#efe4cb" stroke-width="2"/>
+  <circle r="105" fill="none" stroke="#6d604b"/>
+  <use href="#hole"/><use href="#hole" transform="rotate(60)"/><use href="#hole" transform="rotate(120)"/>
+  <use href="#hole" transform="rotate(180)"/><use href="#hole" transform="rotate(240)"/><use href="#hole" transform="rotate(300)"/>
+  <circle r="24" fill="none" stroke="#60594d" stroke-width="2"/>
+  <circle r="19" fill="#2c2a24"/><circle r="11" fill="url(#metal)"/>
+  <rect x="-5" y="-5" width="10" height="10" fill="#181612"/>
+</svg>

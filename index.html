@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film &amp; Photography</title>
+  <link rel="icon" href="iris.svg">
+  <link rel="preload" href="fonts/MrDafoe.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <!-- Load the info first so the same projects work on both pages. -->
+  <script defer src="portfolio.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body class="home">
+  <header></header>
+  <main class="screen">
+    <!-- Change the order of the stills in portfolio.js. -->
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="titles">
+      <h1 data-name></h1>
+      <p class="label" data-role></p>
+      <button id="play" class="label">
+        <span class="play-icon" aria-hidden="true"></span>Play showreel
+      </button>
+    </div>
+
+    <div class="controls">
+      <button class="caption" aria-live="polite">
+        <span class="label" id="details"></span>
+        <span id="title"></span>
+      </button>
+      <div class="thumbnails" aria-label="Featured projects" role="group"></div>
+      <div class="steps">
+        <span id="count"></span>
+        <button class="prev" aria-label="Previous still"></button>
+        <button class="next" aria-label="Next still"></button>
+      </div>
+    </div>
+  </main>
+  <noscript>Turn on JavaScript to browse the films.</noscript>
+</body>
+</html>

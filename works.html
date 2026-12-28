@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Works</title>
+  <link rel="icon" href="iris.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="portfolio.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="reel.js"></script>
+</head>
+<body class="works">
+  <header></header>
+  <main class="archive">
+    <div class="index">
+      <h1>Works</h1>
+      <!-- These links still work when motion is turned off. -->
+      <nav class="categories" aria-label="Project categories">
+        <a href="#commercial">Commercial</a>
+        <a href="#narrative">Narrative</a>
+        <a href="#photography">Photography</a>
+      </nav>
+      <div class="machine" aria-hidden="true">
+        <img class="wheel" src="reel.svg" alt="">
+        <!-- The mask reveals more film as the reel turns. -->
+        <svg class="leader" viewBox="0 0 340 425">
+          <defs>
+            <path id="tail" d="M233 119 C246 198 205 249 262 289 S349 381 246 408 Q183 423 134 390"/>
+            <mask id="feed">
+              <use href="#tail" class="feed" fill="none" stroke="white" stroke-width="39"/>
+            </mask>
+          </defs>
+          <g mask="url(#feed)" fill="none">
+            <use href="#tail" stroke="#bcac8e" stroke-width="30"/>
+            <use href="#tail" stroke="#161614" stroke-width="27"/>
+            <use href="#tail" class="holes" stroke="#d2c19e" stroke-width="24" stroke-dasharray="4 6"/>
+            <use href="#tail" stroke="#161614" stroke-width="17"/>
+            <use href="#tail" class="frames" stroke="#564f42" stroke-width="14" stroke-dasharray="17 3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <!-- Each section gets one part of the same strip. -->
+    <div class="film">
+      <section id="commercial"><h2>Commercial</h2></section>
+      <section id="narrative"><h2>Narrative</h2></section>
+      <section id="photography"><h2>Photography</h2></section>
+      <a class="label end" href="#commercial">Back to start</a>
+    </div>
+  </main>
+  <noscript>Turn on JavaScript to load the projects.</noscript>
+</body>
+</html>
