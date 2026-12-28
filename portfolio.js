@@ -94,14 +94,5 @@ const projects = [
     "video": "",
     "credit": "Arjun"
   },
-  {
-    "id": "dancer",
-    "section": "photography",
-    "title": "In Passing",
-    "year": "2024",
-    "cover": "media/dancer.webp",
-    "alt": "A dancer in a light dress blurred in motion",
-    "video": "",
-    "credit": "Black and white · Sample photograph"
-  }
+
 ];
