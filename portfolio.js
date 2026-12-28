@@ -14,7 +14,7 @@ const profile = {
   "links": {},
   "showreel": "media/showreel.mp4",
   "showreelCaptions": "",
-  "featured": ["skyline", "stride", "night-bus", "motel", "coast"]
+  "featured": ["skyline", "coast", "hotpot", "lake", "sunrise"]
 };
 
 // Copy a whole block to add a project. Give each one a different id.
@@ -34,14 +34,14 @@ const projects = [
     "credit": "Ottawa - Arjun Hande"
   },
   {
-    "id": "neroli",
+    "id": "coast",
     "section": "commercial",
-    "title": "Neroli",
+    "title": "Coast",
     "year": "2025",
-    "cover": "media/neroli.webp",
-    "alt": "Green perfume bottle on a sunlit stone ledge",
+    "cover": "media/coast.webp",
+    "alt": "Its a coastline woo",
     "video": "",
-    "credit": "Fragrance study · Sample still"
+    "credit": "Arjun"
   },
   {
     "id": "last-light",
