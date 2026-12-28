@@ -23,15 +23,15 @@ const profile = {
 // or use a local file like "media/my-film.mp4".
 const projects = [
   {
-    "id": "stride",
+    "id": "OttawaSkyline",
     "section": "commercial",
-    "title": "Stride",
-    "year": "2026",
-    "cover": "media/stride.webp",
-    "alt": "Runner in an orange tracksuit against a blue sky",
-    "video": "media/stride.mp4",
+    "title": "Skyline",
+    "year": "2025",
+    "cover": "media/OttawaSkyline.jpg",
+    "alt": "An aesthetic rosy pink picture of the Ottawa Skyline in the early morning",
+    "video": "",
     "captions": "",
-    "credit": "Sportswear · Sample sequence"
+    "credit": "Ottawa - Arjun Hande"
   },
   {
     "id": "neroli",
