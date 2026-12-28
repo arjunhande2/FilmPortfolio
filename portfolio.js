@@ -3,7 +3,7 @@
 const profile = {
   "name": "Celia Yang",
   "role": "Filmmaker",
-  "portrait": "media/camera.webp",
+  "portrait": "media/camera.jpg",
   "portraitAlt": "A director, photographer, and all around artiste.",
   "bio": [
     "I’m Celia, a filmmaker and photographer based in Toronto. I'm super picky about websites but don't know about UI/UX principles.",
