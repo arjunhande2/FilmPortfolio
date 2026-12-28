@@ -7,14 +7,14 @@ const profile = {
   "portraitAlt": "A director, photographer, and all around artiste.",
   "bio": [
     "I’m Celia, a filmmaker and photographer based in Toronto. I'm super picky about websites but don't know about UI/UX principles.",
-    "I work on commercials, short films and stills. In my free time, I'm an idiot but that's me all the time soooo"
+    "I work on film stuff. In my free time, I'm an idiot but that's me all the time soooo..."
   ],
   "note": "Feel free to get in touch and tell me a little about your project!",
   "email": "ask for email",
   "links": {},
   "showreel": "media/showreel.mp4",
   "showreelCaptions": "",
-  "featured": ["OttawaSkyline", "stride", "night-bus", "motel", "coast"]
+  "featured": ["skyline", "stride", "night-bus", "motel", "coast"]
 };
 
 // Copy a whole block to add a project. Give each one a different id.
@@ -23,11 +23,11 @@ const profile = {
 // or use a local file like "media/my-film.mp4".
 const projects = [
   {
-    "id": "OttawaSkyline",
+    "id": "skyline",
     "section": "commercial",
     "title": "Skyline",
     "year": "2025",
-    "cover": "media/OttawaSkyline.jpg",
+    "cover": "media/skyline.jpg",
     "alt": "An aesthetic rosy pink picture of the Ottawa Skyline in the early morning",
     "video": "",
     "captions": "",
