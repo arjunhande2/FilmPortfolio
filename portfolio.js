@@ -14,7 +14,7 @@ const profile = {
   "links": {},
   "showreel": "media/showreel.mp4",
   "showreelCaptions": "",
-  "featured": ["last-light", "stride", "night-bus", "motel", "coast"]
+  "featured": ["OttawaSkyline", "stride", "night-bus", "motel", "coast"]
 };
 
 // Copy a whole block to add a project. Give each one a different id.
