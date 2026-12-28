@@ -6,15 +6,15 @@ const profile = {
   "portrait": "media/camera.jpg",
   "portraitAlt": "A director, photographer, and all around artiste.",
   "bio": [
-    "I’m Celia, a filmmaker and photographer based in Toronto. I'm super picky about websites but don't know about UI/UX principles.",
+    "I’m Celia, a filmmaker based in Toronto. I'm super picky about websites but don't know ANYTHING about UI/UX principles.",
     "I work on film stuff. In my free time, I'm an idiot but that's me all the time soooo..."
   ],
   "note": "Feel free to get in touch and tell me a little about your project!",
-  "email": "ask for email",
+  "email": "ask Celia for email",
   "links": {},
   "showreel": "media/showreel.mp4",
   "showreelCaptions": "",
-  "featured": ["skyline", "coast", "hotpot", "lake", "sunrise"]
+  "featured": ["skyline", "lakeshore", "tea", "lake", "sunrise"]
 };
 
 // Copy a whole block to add a project. Give each one a different id.
@@ -34,65 +34,65 @@ const projects = [
     "credit": "Ottawa - Arjun Hande"
   },
   {
-    "id": "coast",
+    "id": "lakeshore",
     "section": "commercial",
     "title": "Coast",
     "year": "2025",
-    "cover": "media/coast.webp",
+    "cover": "media/lakeshore.jpg",
     "alt": "Its a coastline woo",
     "video": "",
     "credit": "Arjun"
   },
   {
-    "id": "last-light",
+    "id": "tea",
     "section": "narrative",
-    "title": "Last Light",
+    "title": "Tea Date",
     "year": "2025",
-    "cover": "media/last-light.webp",
+    "cover": "media/tea.jpg",
     "focus": "75% center",
-    "alt": "A man beside a red coupe on an empty road at dusk",
-    "video": "media/last-light.mp4",
-    "credit": "Road movie · Sample sequence"
+    "alt": "A table at a tea store, taken from above",
+    "video": "",
+    "credit": "Arjun"
   },
   {
-    "id": "night-bus",
+    "id": "lake",
     "section": "narrative",
-    "title": "Night Bus",
-    "year": "2024",
-    "cover": "media/night-bus.webp",
-    "alt": "Neon lights reflected in a rainy bus window beside a woman's face",
+    "title": "Lake",
+    "year": "2025",
+    "cover": "media/lake.jpg",
+    "alt": "Water wow",
     "video": "",
-    "credit": "Short film · Sample still"
+    "credit": "Arjun"
   },
   {
-    "id": "motel",
+    "id": "sunrise",
     "section": "photography",
-    "title": "Vacancy",
+    "title": "Sunrise",
     "year": "2026",
-    "cover": "media/motel.webp",
-    "alt": "Pink motel overlooking an empty swimming pool",
+    "cover": "media/sunrise.jpg",
+    "alt": "I don't even remember this one",
     "video": "",
-    "credit": "Colour · Sample photograph"
+    "credit": "Arjun"
   },
   {
-    "id": "coast",
+    "id": "hotpot",
     "section": "photography",
-    "title": "Undertow",
-    "year": "2025",
-    "cover": "media/coast.webp",
-    "alt": "Waves breaking along a rocky coast in black and white",
+    "title": "Hotpot",
+    "year": "2024",
+    "cover": "media/hotpot.jpg",
+    "alt": "I'm so lazy I don't want to do alt text",
     "video": "",
-    "credit": "Black and white · Sample photograph"
+    "credit": "Arjun"
   },
   {
-    "id": "crossing",
+    "id": "concert",
     "section": "photography",
-    "title": "Crossing",
-    "year": "2025",
-    "cover": "media/crossing.webp",
-    "alt": "A solitary pedestrian on a zebra crossing",
+    "title": "Concert",
+    "year": "2024",
+    "cover": "media/concert.jpg",
+    "alt": "Just reaching atp",
     "video": "",
-    "credit": "Black and white · Sample photograph"
+    "credit": "Arjun"
   },
   {
     "id": "dancer",
