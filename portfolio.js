@@ -12,7 +12,7 @@ const profile = {
   "note": "Feel free to get in touch and tell me a little about your project!",
   "email": "ask Celia for email",
   "links": {},
-  "showreel": "media/showreel.mp4",
+  "showreel": "",
   "showreelCaptions": "",
   "featured": ["skyline", "lakeshore", "tea", "lake", "sunrise"]
 };
