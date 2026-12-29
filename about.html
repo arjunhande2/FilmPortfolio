@@ -2,50 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About me</title>
-  <link rel="icon" href="iris.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="portfolio.js"></script>
-  <script defer src="site.js"></script>
-  <script defer src="letter.js"></script>
+  <title>Celia Yang — Portfolio</title>
+  <meta http-equiv="refresh" content="0; url=index.html#about">
 </head>
-<body class="about">
-  <header></header>
-  <main>
-    <section class="bio">
-      <figure>
-        <img id="portrait" alt="">
-        <figcaption data-name></figcaption>
-      </figure>
-      <div class="intro">
-        <h1>About me</h1>
-        <p class="label" data-role></p>
-        <div id="story"></div>
-        <a href="#connect" class="label connect-link">Get in touch</a>
-      </div>
-    </section>
-    <!-- The page scroll controls how far the letter comes out. -->
-    <section id="connect">
-      <div class="desk">
-        <h2>Connect</h2>
-        <div class="envelope">
-          <div class="flap"></div>
-          <div class="paper">
-            <p id="note"></p>
-            <a id="email"></a>
-            <div id="socials"></div>
-            <span data-name></span>
-          </div>
-          <!-- Keep the front separate so the paper slides behind it. -->
-          <button class="pocket" aria-label="Open contact letter" aria-expanded="false">
-            <span class="seal" data-initials></span>
-          </button>
-        </div>
-        <p class="label hint">Scroll or tap the envelope to open</p>
-      </div>
-    </section>
-  </main>
-  <noscript>Turn on JavaScript to read the contact letter.</noscript>
+<body>
+  <!-- Keep bookmarks from the old site working. -->
+  <script>
+    const sections = ["#commercial", "#narrative", "#photography", "#connect"];
+    const target = sections.includes(location.hash) ? location.hash : "#about";
+    location.replace("index.html" + target);
+  </script>
+  <a href="index.html#about">Go to about</a>
 </body>
 </html>

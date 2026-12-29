@@ -1,25 +1,109 @@
-// Shared code for all three pages.
+// Shortcuts used in reel.js and letter.js as well.
 const find = selector => document.querySelector(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const initials = profile.name.trim().split(/\s+/).map(word => word[0]).slice(0, 2).join("");
-
-// Use relative paths so it works in a GitHub project folder.
-find("header").innerHTML = `
-  <a href="index.html" class="logo" aria-label="Home"><img src="media/CY.jpg" alt="Home"></a>
-  <nav aria-label="Main">
-    <a class="home" href="index.html">Home</a>
-    <a class="works" href="works.html">Works</a>
-    <a class="about" href="about.html">About me</a>
-  </nav>`;
-find("header nav ." + document.body.className).setAttribute("aria-current", "page");
-document.title = profile.name + " — " + document.title;
-
+document.title = profile.name + " — Film & Photography";
+find(".logo img").src = profile.logo;
 function fill(selector, value) {
   document.querySelectorAll(selector).forEach(item => item.textContent = value);
 }
 fill("[data-name]", profile.name);
 fill("[data-role]", profile.role);
 fill("[data-initials]", initials);
+
+function setupMenu() {
+  const phone = matchMedia("(max-width: 780px)");
+  const sidebar = find("#sidebar");
+  const toggle = find("#toggle");
+  const open = find("#openMenu");
+  const shade = find("#shade");
+  const links = [...document.querySelectorAll("#navigation a")];
+  let collapsed = false;
+
+  // The desktop menu shrinks. The phone menu closes completely.
+  function setMenu(show) {
+    const hidden = phone.matches && !show;
+    const drawer = phone.matches && show;
+    document.body.classList.toggle("small", !phone.matches && !show);
+    document.body.classList.toggle("drawer", drawer);
+    sidebar.inert = hidden;
+    shade.hidden = !drawer;
+    find("main").inert = drawer;
+    open.setAttribute("aria-expanded", drawer);
+    toggle.setAttribute("aria-expanded", show);
+    const label = phone.matches ? "Close menu" : (show ? "Collapse sidebar" : "Expand sidebar");
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+  }
+  function closeMenu() {
+    setMenu(false);
+    open.focus({preventScroll: true});
+  }
+  open.onclick = () => {
+    setMenu(true);
+    toggle.focus({preventScroll: true});
+  };
+  toggle.onclick = () => {
+    if (phone.matches) return closeMenu();
+    collapsed = !collapsed;
+    setMenu(!collapsed);
+  };
+  shade.onclick = closeMenu;
+  sidebar.onclick = e => {
+    if (phone.matches && e.target.closest("a")) setMenu(false);
+  };
+  document.addEventListener("keydown", e => {
+    if (!document.body.classList.contains("drawer")) return;
+    if (e.key === "Escape") closeMenu();
+    if (e.key !== "Tab") return;
+    // Keep focus in the open drawer.
+    const first = find(".logo");
+    const last = links[links.length - 1];
+    if (e.shiftKey && e.target === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && e.target === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+  phone.onchange = () => setMenu(!phone.matches && !collapsed);
+  setMenu(!phone.matches);
+
+  // Use the visible section even when scrolling without the menu.
+  const areas = links.map(link => find(link.hash));
+  let active = -1;
+  function highlight() {
+    let next = 0;
+    areas.forEach((area, i) => {
+      if (area.getBoundingClientRect().top <= innerHeight * .4) next = i;
+    });
+    if (active === next) return;
+    if (active >= 0) links[active].removeAttribute("aria-current");
+    links[next].setAttribute("aria-current", "location");
+    active = next;
+  }
+  addEventListener("scroll", highlight, {passive: true});
+  addEventListener("resize", highlight);
+  addEventListener("load", highlight);
+  highlight();
+}
+setupMenu();
+
+// Show local time for the city in the profile.
+function startClock() {
+  find("#city").textContent = profile.city;
+  const clock = new Intl.DateTimeFormat("en-CA", {
+    timeZone: profile.timeZone, hour: "2-digit", minute: "2-digit", hour12: true
+  });
+  const tick = () => find("#clock").textContent = clock.format(new Date()).replaceAll(".", "");
+  tick();
+  setInterval(tick, 15000);
+}
+if (profile.city && profile.timeZone) {
+  try { startClock(); }
+  catch { find("#clock").hidden = true; }
+} else find(".location").hidden = true;
 
 // The same viewer handles films, photos and the showreel.
 const viewer = document.createElement("dialog");
@@ -48,12 +132,14 @@ viewer.onclose = () => {
   // Stop the audio even if the visitor pressed Escape.
   media.replaceChildren();
   document.body.classList.remove("watching");
+  syncVideo();
 };
 
 // Accept regular share links. Don't paste iframe code into the data file.
 function getEmbed(source) {
   if (!source.startsWith("https://")) return "";
-  const url = new URL(source);
+  let url;
+  try { url = new URL(source); } catch { return ""; }
   const host = url.hostname.replace(/^(www\.|m\.)/, "");
   const parts = url.pathname.split("/").filter(Boolean);
   let id;
@@ -126,6 +212,7 @@ function openProject(item) {
   if (!viewer.open) {
     document.body.classList.add("watching");
     viewer.showModal();
+    syncVideo();
   }
   loadMedia(item);
 }
@@ -138,87 +225,180 @@ function stepProject(change) {
 find("dialog .prev").onclick = () => stepProject(-1);
 find("dialog .next").onclick = () => stepProject(1);
 
+// The blurred reel plays independently of the selected photo.
+const background = find("#background");
+const motion = find("#motion");
+const queue = (profile.backgroundVideos || []).filter(Boolean);
+let paused = reduced.matches;
+let visible = false;
+let clip = 0;
+let failures = 0;
+
+function updateMotion() {
+  const label = paused ? "Play background video" : "Pause background video";
+  motion.title = label;
+  motion.setAttribute("aria-label", label);
+  motion.classList.toggle("paused", paused);
+  find(".screen").classList.toggle("paused", paused);
+}
+
+// Stop decoding when the visitor is looking at another section.
+function syncVideo() {
+  const stop = paused || !visible || document.hidden || viewer.open;
+  if (stop || !queue.length || failures >= queue.length) {
+    background.pause();
+    return;
+  }
+  if (!background.getAttribute("src")) background.src = queue[clip];
+  background.muted = true;
+  background.play().catch(error => {
+    // Autoplay can be blocked on a phone in low power mode.
+    if (error.name === "NotAllowedError") {
+      paused = true;
+      updateMotion();
+    }
+  });
+}
+
+function nextClip() {
+  clip = (clip + 1) % queue.length;
+  background.src = queue[clip];
+  syncVideo();
+}
+background.onended = nextClip;
+background.onplaying = () => failures = 0;
+background.onerror = () => {
+  // Skip a broken file once. Don't retry a broken list forever.
+  if (++failures < queue.length) nextClip();
+  else {
+    motion.hidden = true;
+    background.hidden = true;
+  }
+};
+const pad = n => String(n).padStart(2, "0");
+background.ontimeupdate = () => {
+  const t = Math.floor(background.currentTime);
+  find("#timecode").textContent = [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(pad).join(":");
+};
+motion.hidden = !queue.length;
+motion.onclick = () => {
+  paused = !paused;
+  updateMotion();
+  syncVideo();
+};
+reduced.addEventListener("change", () => {
+  paused = reduced.matches;
+  updateMotion();
+  syncVideo();
+});
+updateMotion();
+document.addEventListener("visibilitychange", syncVideo);
+const homeObserver = new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncVideo();
+});
+homeObserver.observe(find("#home"));
+
+// Fall back to the original if the smaller file was removed.
+function loadCover(image, item) {
+  if (item.preview) {
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = item.cover;
+    };
+  }
+  image.src = item.preview || item.cover;
+}
+
 function startHome() {
   const slides = profile.featured.map(id => projects.find(item => item.id === id)).filter(Boolean);
   if (!slides.length) slides.push(...projects);
-  const bg = find(".backdrop");
+
+  const still = find("#openStill");
   const thumbs = find(".thumbnails");
   let index = 0;
-
-  // Keep the selected thumbnail in sync with the full size image.
-  function show(number) {
-    index = (number + slides.length) % slides.length;
-    const item = slides[index];
-    [...bg.children].forEach((image, i) => {
-      image.classList.toggle("active", i === index);
-      thumbs.children[i].setAttribute("aria-pressed", i === index);
-    });
-    find("#details").textContent = item.section + "  /  " + item.year;
-    find("#title").textContent = item.title;
-    const pad = n => String(n).padStart(2, "0");
-    find("#count").textContent = pad(index + 1) + " / " + pad(slides.length);
-    if (bg.dataset.ready) {
-      if (!reduced.matches) bg.animate([{opacity: .58}, {opacity: 1}], 330);
-    }
-    bg.dataset.ready = "yes";
-    const selected = thumbs.children[index];
-    if (thumbs.scrollWidth > thumbs.clientWidth) {
-      thumbs.scrollLeft = selected.offsetLeft - thumbs.offsetLeft - thumbs.clientWidth / 2 + selected.offsetWidth / 2;
-    }
-  }
-
-  slides.forEach((item, i) => {
-    const image = new Image();
-    image.alt = "";
-    if (i === 0) image.fetchPriority = "high";
-    image.src = item.cover;
-    image.style.objectPosition = item.focus || "center";
-    bg.append(image);
-
-    const thumb = document.createElement("button");
-    thumb.setAttribute("aria-label", "Show " + item.title);
-    thumb.append(image.cloneNode());
-    thumb.onclick = () => show(i);
-    thumbs.append(thumb);
-  });
-
-  find(".controls .prev").onclick = () => show(index - 1);
-  find(".controls .next").onclick = () => show(index + 1);
-  find(".caption").onclick = () => openProject(slides[index]);
   find("#play").hidden = !profile.showreel;
   find("#play").onclick = () => openProject({
     title: "Showreel", video: profile.showreel, captions: profile.showreelCaptions
   });
+  find(".controls").hidden = !slides.length;
+  still.disabled = !slides.length;
+  if (!slides.length) return;
+  find(".controls .steps").hidden = slides.length === 1;
 
-  // Let a vertical swipe pass through normally.
+  // Show a static backdrop if the MP4 is missing or motion is off.
+  find(".backdrop").style.backgroundImage = 'url("' + (slides[0].preview || slides[0].cover) + '")';
+  function show(number) {
+    index = (number + slides.length) % slides.length;
+    const item = slides[index];
+    [...still.children].forEach((image, i) => {
+      image.classList.toggle("active", i === index);
+      thumbs.children[i].setAttribute("aria-pressed", i === index);
+    });
+    still.setAttribute("aria-label", "Open " + item.title);
+    find("#details").textContent = item.section + "  /  " + item.year;
+    find("#title").textContent = item.title;
+    find("#count").textContent = pad(index + 1) + " / " + pad(slides.length);
+    const selected = thumbs.children[index];
+    thumbs.scrollLeft = selected.offsetLeft - (thumbs.clientWidth - selected.offsetWidth) / 2;
+  }
+
+  slides.forEach((item, i) => {
+    const image = new Image();
+    image.alt = item.alt;
+    if (i === 0) image.fetchPriority = "high";
+    loadCover(image, item);
+    image.style.objectPosition = item.focus || "center";
+    still.append(image);
+    const thumb = document.createElement("button");
+    thumb.setAttribute("aria-label", "Show " + item.title);
+    const small = new Image();
+    small.alt = "";
+    loadCover(small, item);
+    thumb.append(small);
+    thumb.onclick = () => show(i);
+    thumbs.append(thumb);
+  });
+  find(".controls .prev").onclick = () => show(index - 1);
+  find(".controls .next").onclick = () => show(index + 1);
+  find(".caption").onclick = still.onclick = () => openProject(slides[index]);
+
+  // Swiping changes the still. A vertical swipe scrolls normally.
   let start;
-  find(".screen").ontouchstart = e => start = e.touches[0];
-  find(".screen").ontouchend = e => {
+  still.ontouchstart = e => start = e.touches[0];
+  still.ontouchend = e => {
+    if (!start) return;
     const dx = e.changedTouches[0].clientX - start.clientX;
     const dy = e.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      if (e.cancelable) e.preventDefault();
+      show(index + (dx < 0 ? 1 : -1));
+    }
   };
   show(0);
 
-  // A longer name should still fit on one line.
+  // Fit a longer name when the sidebar changes width.
+  const name = find("h1");
   function fitName() {
-    const name = find("h1");
     name.style.fontSize = "";
-    const max = innerWidth * .83;
-    if (name.offsetWidth > max) {
-      name.style.fontSize = parseFloat(getComputedStyle(name).fontSize) * max / name.offsetWidth + "px";
+    const width = still.clientWidth * .86;
+    if (name.offsetWidth > width) {
+      const size = parseFloat(getComputedStyle(name).fontSize);
+      name.style.fontSize = size * width / name.offsetWidth + "px";
     }
   }
   document.fonts.ready.then(fitName);
-  addEventListener("resize", fitName);
+  new ResizeObserver(fitName).observe(still);
 }
-if (find(".screen")) startHome();
+startHome();
 
 document.addEventListener("keydown", e => {
-  // Leave the video seek keys alone.
+  // Keep the seek keys available for videos.
   if (e.target.matches("video, iframe") || e.altKey || e.metaKey || e.ctrlKey) return;
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   const step = e.key === "ArrowLeft" ? -1 : 1;
   if (viewer.open) stepProject(step);
-  else if (find(".screen")) find(step === 1 ? ".controls .next" : ".controls .prev").click();
+  else if (find("#navigation a[aria-current]").hash === "#home" && !document.body.classList.contains("drawer")) {
+    find(step === 1 ? ".controls .next" : ".controls .prev").click();
+  }
 });

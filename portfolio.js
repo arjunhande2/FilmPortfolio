@@ -1,5 +1,6 @@
-// Adding projects, reels, media to the website
-
+// Change the logo, contact info and featured projects here.
+// backgroundVideos plays MP4s in order. Use [] for a still background.
+// showreel opens separately when someone presses Play showreel.
 const profile = {
   "name": "Celia Yang",
   "role": "Filmmaker",
@@ -12,15 +13,28 @@ const profile = {
   "note": "Feel free to get in touch and tell me a little about your project!",
   "email": "ask Celia for email",
   "links": {},
-  "showreel": "",
+  "showreel": "media/sample-reel.mp4",
   "showreelCaptions": "",
-  "featured": ["skyline", "lakeshore", "tea", "lake", "sunrise"]
+  "featured": [
+    "skyline",
+    "lakeshore",
+    "tea",
+    "lake",
+    "sunrise"
+  ],
+  "logo": "media/CY.jpg",
+  "city": "Toronto, ON",
+  "timeZone": "America/Toronto",
+  "backgroundVideos": [
+    "media/sample-reel.mp4"
+  ]
 };
 
-// Copy a whole block to add a project. Give each one a different id.
+// Copy one block for each new project. Give it a different id.
 // Use commercial, narrative or photography for section.
-// Leave video empty for a photo. Otherwise paste a YouTube or Vimeo link,
-// or use a local file like "media/my-film.mp4".
+// Leave video blank for photos. Preview is a smaller copy of the cover.
+// Remove preview if you're only using one image.
+// The Details button shows the description and credit.
 const projects = [
   {
     "id": "skyline",
@@ -28,10 +42,12 @@ const projects = [
     "title": "Skyline",
     "year": "2025",
     "cover": "media/skyline.jpg",
-    "alt": "An aesthetic rosy pink picture of the Ottawa Skyline in the early morning",
+    "alt": "Ottawa rooftops silhouetted against the pink morning sky.",
     "video": "",
     "captions": "",
-    "credit": "Ottawa - Arjun Hande"
+    "credit": "Ottawa - Arjun Hande",
+    "description": "The city is still dark when the sky starts to turn pink. A thin trail of steam runs across the rooftops, just above the snow.",
+    "preview": "media/previews/skyline.webp"
   },
   {
     "id": "lakeshore",
@@ -39,9 +55,11 @@ const projects = [
     "title": "Coast",
     "year": "2025",
     "cover": "media/lakeshore.jpg",
-    "alt": "Its a coastline woo",
+    "alt": "A rocky shoreline curves into a blue lake.",
     "video": "",
-    "credit": "Arjun"
+    "credit": "Arjun",
+    "description": "The stones get smaller as the shore bends away to the left. The water takes up the rest of the frame, almost the same blue as the clouds.",
+    "preview": "media/previews/lakeshore.webp"
   },
   {
     "id": "tea",
@@ -50,9 +68,11 @@ const projects = [
     "year": "2025",
     "cover": "media/tea.jpg",
     "focus": "75% center",
-    "alt": "A table at a tea store, taken from above",
+    "alt": "Tea, cups and pastries on a round wooden table.",
     "video": "",
-    "credit": "Arjun"
+    "credit": "Arjun",
+    "description": "Two places set for tea, seen from directly overhead. A few crumbs and a half-finished pastry hint at the conversation outside the frame.",
+    "preview": "media/previews/tea.webp"
   },
   {
     "id": "lake",
@@ -60,9 +80,11 @@ const projects = [
     "title": "Lake",
     "year": "2025",
     "cover": "media/lake.jpg",
-    "alt": "Water wow",
+    "alt": "A lake at dusk with a bridge and hills in the distance.",
     "video": "",
-    "credit": "Arjun"
+    "credit": "Arjun",
+    "description": "A strip of peach light separates the hills from the sky. Down by the water, the last sunlight catches the bridge and the tops of the trees.",
+    "preview": "media/previews/lake.webp"
   },
   {
     "id": "sunrise",
@@ -70,9 +92,11 @@ const projects = [
     "title": "Sunrise",
     "year": "2026",
     "cover": "media/sunrise.jpg",
-    "alt": "I don't even remember this one",
+    "alt": "Sun rising over a snowy riverbank and a plume of steam.",
     "video": "",
-    "credit": "Arjun"
+    "credit": "Arjun",
+    "description": "The sun breaks through between the buildings. For a few minutes, the steam above the river catches more light than the snow below.",
+    "preview": "media/previews/sunrise.webp"
   },
   {
     "id": "hotpot",
@@ -80,9 +104,11 @@ const projects = [
     "title": "Hotpot",
     "year": "2024",
     "cover": "media/hotpot.jpg",
-    "alt": "I'm so lazy I don't want to do alt text",
+    "alt": "Friends gathered around a hotpot dinner.",
     "video": "",
-    "credit": "Arjun"
+    "credit": "Arjun",
+    "description": "A pause in the middle of dinner. One person raises a glass, a few turn toward the camera, and the pots are still steaming.",
+    "preview": "media/previews/hotpot.webp"
   },
   {
     "id": "concert",
@@ -90,9 +116,10 @@ const projects = [
     "title": "Concert",
     "year": "2024",
     "cover": "media/concert.jpg",
-    "alt": "Just reaching atp",
+    "alt": "An orchestra on stage under blue and violet lights.",
     "video": "",
-    "credit": "Arjun"
-  },
-
+    "credit": "Arjun",
+    "description": "From the back of the hall, the audience becomes part of the composition. Rows of seats lead toward the orchestra under a wash of violet light.",
+    "preview": "media/previews/concert.webp"
+  }
 ];

@@ -7,7 +7,12 @@ profile.bio.forEach(line => {
 });
 find("#note").textContent = profile.note;
 find("#email").textContent = profile.email;
-find("#email").href = "mailto:" + profile.email;
+// Only use mailto if an email address has been added.
+if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(profile.email)) {
+  find("#email").href = "mailto:" + profile.email;
+} else {
+  find("#email").tabIndex = -1;
+}
 for (const [name, url] of Object.entries(profile.links)) {
   if (!url.startsWith("https://")) continue;
   const link = document.createElement("a");
