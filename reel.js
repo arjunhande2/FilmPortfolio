@@ -14,10 +14,7 @@ projects.forEach(item => {
       <span class="year"></span>
       <button class="more" aria-expanded="false">Details</button>
     </div>
-    <div class="description" hidden>
-      <p></p>
-      <span class="label"></span>
-    </div>`;
+    <div class="description" hidden></div>`;
   const frame = entry.querySelector(".frame");
   const image = frame.querySelector("img");
   loadCover(image, item);
@@ -27,13 +24,12 @@ projects.forEach(item => {
   frame.setAttribute("aria-label", (item.video ? "Play " : "View ") + item.title);
   entry.querySelector(".name").textContent = item.title;
   entry.querySelector(".year").textContent = item.year;
-  entry.querySelector(".name").onclick = frame.onclick = () => openProject(item);
+  entry.querySelector(".name").onclick = frame.onclick = () => openProject(item, image);
 
   const button = entry.querySelector(".more");
   const panel = entry.querySelector(".description");
   panel.id = "details-" + item.id;
-  panel.querySelector("p").textContent = item.description || item.alt;
-  panel.querySelector(".label").textContent = item.credit || "";
+  describe(panel, item);
   button.setAttribute("aria-controls", panel.id);
   button.setAttribute("aria-label", "Details for " + item.title);
   button.onclick = () => {
@@ -78,3 +74,38 @@ windFilm();
 addEventListener("scroll", windFilm, {passive: true});
 addEventListener("resize", windFilm);
 reduced.addEventListener("change", windFilm);
+
+// Match the outgoing shot to the round reel as it enters the viewport.
+const splice = document.createElement("canvas");
+splice.width = splice.height = 480;
+splice.className = "splice";
+splice.hidden = true;
+wheel.after(splice);
+let lastShot;
+function spliceReel() {
+  const rect = wheel.parentElement.getBoundingClientRect();
+  const photo = find("#openStill .active");
+  const shot = photo || background;
+  const remaining = find("#works").getBoundingClientRect().top;
+  const progress = (innerHeight - rect.top) / Math.max(1,Math.min(innerHeight*.36,innerHeight-rect.top+remaining));
+  if (remaining <= 0 || reduced.matches || !rect.width || progress <= 0 || progress >= 1) {
+    splice.hidden = true;
+    lastShot = null;
+    return;
+  }
+  if (lastShot !== shot) {
+    const frame = grab(shot);
+    if (!frame) return;
+    const focus = subject(frame);
+    const size = Math.min(frame.width,frame.height)*.65;
+    splice.getContext("2d").drawImage(frame,focus.x*frame.width-size/2,
+        focus.y*frame.height-size/2,size,size,0,0,480,480);
+    lastShot = shot;
+  }
+  splice.hidden = progress >= .74;
+  splice.style.transform = "scale(" + (1 + Math.max(0,.74-progress)*.55) + ")";
+}
+addEventListener("scroll", spliceReel, {passive:true});
+addEventListener("resize", spliceReel);
+reduced.addEventListener("change", spliceReel);
+spliceReel();

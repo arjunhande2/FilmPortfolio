@@ -1,4 +1,5 @@
-// Change the logo, contact info and featured projects here.
+// Edit the name, portrait and city here. The folder updates on its own.
+// Each line in bio is a new paragraph. Add full https links in links.
 // backgroundVideos plays MP4s in order. Use [] for a still background.
 // showreel opens separately when someone presses Play showreel.
 const profile = {
@@ -34,7 +35,8 @@ const profile = {
 // Use commercial, narrative or photography for section.
 // Leave video blank for photos. Preview is a smaller copy of the cover.
 // Remove preview if you're only using one image.
-// The Details button shows the description and credit.
+// Name is the person credited. Title is the project name.
+// Leave location blank if you don't want to list it.
 const projects = [
   {
     "id": "skyline",
@@ -45,9 +47,11 @@ const projects = [
     "alt": "Ottawa rooftops silhouetted against the pink morning sky.",
     "video": "",
     "captions": "",
-    "credit": "Ottawa - Arjun Hande",
     "description": "The city is still dark when the sky starts to turn pink. A thin trail of steam runs across the rooftops, just above the snow.",
-    "preview": "media/previews/skyline.webp"
+    "preview": "media/previews/skyline.webp",
+    "name": "Arjun Hande",
+    "role": "Photographer",
+    "location": "Ottawa"
   },
   {
     "id": "lakeshore",
@@ -57,9 +61,11 @@ const projects = [
     "cover": "media/lakeshore.jpg",
     "alt": "A rocky shoreline curves into a blue lake.",
     "video": "",
-    "credit": "Arjun",
     "description": "The stones get smaller as the shore bends away to the left. The water takes up the rest of the frame, almost the same blue as the clouds.",
-    "preview": "media/previews/lakeshore.webp"
+    "preview": "media/previews/lakeshore.webp",
+    "name": "Arjun",
+    "role": "Photographer",
+    "location": ""
   },
   {
     "id": "tea",
@@ -70,9 +76,11 @@ const projects = [
     "focus": "75% center",
     "alt": "Tea, cups and pastries on a round wooden table.",
     "video": "",
-    "credit": "Arjun",
     "description": "Two places set for tea, seen from directly overhead. A few crumbs and a half-finished pastry hint at the conversation outside the frame.",
-    "preview": "media/previews/tea.webp"
+    "preview": "media/previews/tea.webp",
+    "name": "Arjun",
+    "role": "Photographer",
+    "location": ""
   },
   {
     "id": "lake",
@@ -82,9 +90,11 @@ const projects = [
     "cover": "media/lake.jpg",
     "alt": "A lake at dusk with a bridge and hills in the distance.",
     "video": "",
-    "credit": "Arjun",
     "description": "A strip of peach light separates the hills from the sky. Down by the water, the last sunlight catches the bridge and the tops of the trees.",
-    "preview": "media/previews/lake.webp"
+    "preview": "media/previews/lake.webp",
+    "name": "Arjun",
+    "role": "Photographer",
+    "location": ""
   },
   {
     "id": "sunrise",
@@ -94,9 +104,11 @@ const projects = [
     "cover": "media/sunrise.jpg",
     "alt": "Sun rising over a snowy riverbank and a plume of steam.",
     "video": "",
-    "credit": "Arjun",
     "description": "The sun breaks through between the buildings. For a few minutes, the steam above the river catches more light than the snow below.",
-    "preview": "media/previews/sunrise.webp"
+    "preview": "media/previews/sunrise.webp",
+    "name": "Arjun",
+    "role": "Photographer",
+    "location": ""
   },
   {
     "id": "hotpot",
@@ -106,9 +118,11 @@ const projects = [
     "cover": "media/hotpot.jpg",
     "alt": "Friends gathered around a hotpot dinner.",
     "video": "",
-    "credit": "Arjun",
     "description": "A pause in the middle of dinner. One person raises a glass, a few turn toward the camera, and the pots are still steaming.",
-    "preview": "media/previews/hotpot.webp"
+    "preview": "media/previews/hotpot.webp",
+    "name": "Arjun",
+    "role": "Photographer",
+    "location": ""
   },
   {
     "id": "concert",
@@ -118,8 +132,10 @@ const projects = [
     "cover": "media/concert.jpg",
     "alt": "An orchestra on stage under blue and violet lights.",
     "video": "",
-    "credit": "Arjun",
     "description": "From the back of the hall, the audience becomes part of the composition. Rows of seats lead toward the orchestra under a wash of violet light.",
-    "preview": "media/previews/concert.webp"
+    "preview": "media/previews/concert.webp",
+    "name": "Arjun",
+    "role": "Photographer",
+    "location": ""
   }
 ];

@@ -1,4 +1,4 @@
-// Shortcuts used in reel.js and letter.js as well.
+// Shortcuts used in reel.js and folder.js as well.
 const find = selector => document.querySelector(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const initials = profile.name.trim().split(/\s+/).map(word => word[0]).slice(0, 2).join("");
@@ -11,84 +11,79 @@ fill("[data-name]", profile.name);
 fill("[data-role]", profile.role);
 fill("[data-initials]", initials);
 
-function setupMenu() {
-  const phone = matchMedia("(max-width: 780px)");
-  const sidebar = find("#sidebar");
-  const toggle = find("#toggle");
-  const open = find("#openMenu");
-  const shade = find("#shade");
-  const links = [...document.querySelectorAll("#navigation a")];
-  let collapsed = false;
+const bar = find("#bar");
+const menu = find("#navigation");
+const toggle = find("#toggle");
+const phone = matchMedia("(max-width: 740px)");
+let closeTimer;
+let holdClosed = false;
 
-  // The desktop menu shrinks. The phone menu closes completely.
-  function setMenu(show) {
-    const hidden = phone.matches && !show;
-    const drawer = phone.matches && show;
-    document.body.classList.toggle("small", !phone.matches && !show);
-    document.body.classList.toggle("drawer", drawer);
-    sidebar.inert = hidden;
-    shade.hidden = !drawer;
-    find("main").inert = drawer;
-    open.setAttribute("aria-expanded", drawer);
-    toggle.setAttribute("aria-expanded", show);
-    const label = phone.matches ? "Close menu" : (show ? "Collapse sidebar" : "Expand sidebar");
-    toggle.setAttribute("aria-label", label);
-    toggle.title = label;
-  }
-  function closeMenu() {
-    setMenu(false);
-    open.focus({preventScroll: true});
-  }
-  open.onclick = () => {
-    setMenu(true);
-    toggle.focus({preventScroll: true});
-  };
-  toggle.onclick = () => {
-    if (phone.matches) return closeMenu();
-    collapsed = !collapsed;
-    setMenu(!collapsed);
-  };
-  shade.onclick = closeMenu;
-  sidebar.onclick = e => {
-    if (phone.matches && e.target.closest("a")) setMenu(false);
-  };
-  document.addEventListener("keydown", e => {
-    if (!document.body.classList.contains("drawer")) return;
-    if (e.key === "Escape") closeMenu();
-    if (e.key !== "Tab") return;
-    // Keep focus in the open drawer.
-    const first = find(".logo");
-    const last = links[links.length - 1];
-    if (e.shiftKey && e.target === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && e.target === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  });
-  phone.onchange = () => setMenu(!phone.matches && !collapsed);
-  setMenu(!phone.matches);
-
-  // Use the visible section even when scrolling without the menu.
-  const areas = links.map(link => find(link.hash));
-  let active = -1;
-  function highlight() {
-    let next = 0;
-    areas.forEach((area, i) => {
-      if (area.getBoundingClientRect().top <= innerHeight * .4) next = i;
-    });
-    if (active === next) return;
-    if (active >= 0) links[active].removeAttribute("aria-current");
-    links[next].setAttribute("aria-current", "location");
-    active = next;
-  }
-  addEventListener("scroll", highlight, {passive: true});
-  addEventListener("resize", highlight);
-  addEventListener("load", highlight);
-  highlight();
+function setMenu(open) {
+  clearTimeout(closeTimer);
+  bar.classList.toggle("closed", !open);
+  menu.inert = !open;
+  toggle.setAttribute("aria-expanded", open);
+  toggle.setAttribute("aria-label", open ? "Collapse menu" : "Open menu");
 }
-setupMenu();
+
+function hideLater(delay) {
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(() => {
+    if (!bar.matches(":hover") && !bar.querySelector(":focus-visible")) setMenu(false);
+  }, delay);
+}
+
+// Give the pointer some room to reach the links.
+document.addEventListener("pointermove", e => {
+  if (e.pointerType === "touch" || viewer.open) return;
+  if (e.clientY < 96) {
+    if (!holdClosed) setMenu(true);
+  } else {
+    holdClosed = false;
+    if (!bar.classList.contains("closed") && !bar.matches(":hover")) hideLater(380);
+  }
+});
+bar.addEventListener("pointerleave", () => {
+  holdClosed = false;
+  if (!phone.matches) hideLater(400);
+});
+toggle.onclick = () => {
+  holdClosed = !bar.classList.contains("closed");
+  setMenu(!holdClosed);
+};
+bar.addEventListener("focusin", e => {
+  if (e.target.matches(":focus-visible") && e.target !== toggle) setMenu(true);
+});
+bar.addEventListener("focusout", () => hideLater(350));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !viewer.open) {
+    if (bar.contains(document.activeElement)) toggle.focus();
+    holdClosed = true;
+    setMenu(false);
+  }
+});
+document.addEventListener("click", event => {
+  if (event.target.closest("#bar a") || !bar.contains(event.target)) setMenu(false);
+});
+phone.onchange = () => setMenu(!phone.matches);
+setMenu(!phone.matches);
+if (!phone.matches) hideLater(3200);
+
+function highlight() {
+  let hash = "#home";
+  if (find("#works").getBoundingClientRect().top < innerHeight * .45) hash = "#works";
+  if (find("#about").getBoundingClientRect().top < innerHeight * .48) {
+    hash = find("#papers").inert || find("#connect").hidden ? "#about" : "#connect";
+  }
+  for (const link of menu.children) {
+    if (link.hash === hash) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+addEventListener("scroll", highlight, {passive: true});
+addEventListener("resize", highlight);
+addEventListener("load", highlight);
+highlight();
 
 // Show local time for the city in the profile.
 function startClock() {
@@ -120,7 +115,8 @@ viewer.innerHTML = `
       <button class="prev" aria-label="Previous project"></button>
       <button class="next" aria-label="Next project"></button>
     </div>
-  </div>`;
+  </div>
+  <div class="description" hidden></div>`;
 document.body.append(viewer);
 
 const media = find(".media");
@@ -175,6 +171,10 @@ function loadMedia(item) {
   if (embed) {
     const frame = document.createElement("iframe");
     frame.title = item.title;
+    if (item.cover) {
+      frame.posterImage = new Image();
+      frame.posterImage.src = item.preview || item.cover;
+    }
     frame.allow = "autoplay; fullscreen; picture-in-picture";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.src = embed;
@@ -203,11 +203,42 @@ function loadMedia(item) {
   media.append(video);
 }
 
+// Reuse the same credits in the strip and the full viewer.
+function describe(panel, item) {
+  panel.replaceChildren();
+  const summary = document.createElement("p");
+  summary.textContent = item.description || item.alt || "";
+  const list = document.createElement("dl");
+  const credits = {
+    Name: item.name || item.credit, Role: item.role, Year: item.year, Location: item.location
+  };
+  for (const [label, value] of Object.entries(credits)) {
+    const field = document.createElement("div");
+    const key = document.createElement("dt");
+    const data = document.createElement("dd");
+    key.textContent = label;
+    data.textContent = value || "—";
+    field.append(key, data);
+    list.append(field);
+  }
+  panel.append(summary, list);
+  if (item.name && item.credit) {
+    const extra = document.createElement("p");
+    extra.textContent = item.credit;
+    panel.append(extra);
+  }
+}
+
 let current;
-function openProject(item) {
+function openProject(item, cover) {
+  const previous = viewer.open ? grab(media.firstElementChild, current) : grab(cover);
   current = item;
   find("#projectTitle").textContent = item.title;
-  find("#credit").textContent = [item.year, item.credit].filter(Boolean).join("  /  ");
+  find("#credit").textContent = item.section || profile.name;
+  const panel = find("dialog .description");
+  panel.hidden = !item.id;
+  if (item.id) describe(panel, item);
+  viewer.scrollTop = 0;
   find("dialog .steps").hidden = !item.id || projects.length < 2;
   if (!viewer.open) {
     document.body.classList.add("watching");
@@ -215,6 +246,7 @@ function openProject(item) {
     syncVideo();
   }
   loadMedia(item);
+  runCut(media, previous, media.firstElementChild, item);
 }
 
 function stepProject(change) {
@@ -261,8 +293,10 @@ function syncVideo() {
 }
 
 function nextClip() {
+  const previous = queue.length > 1 ? grab(background) : null;
   clip = (clip + 1) % queue.length;
   background.src = queue[clip];
+  runCut(find(".backdrop"), previous, background);
   syncVideo();
 }
 background.onended = nextClip;
@@ -320,7 +354,7 @@ function startHome() {
   find("#play").hidden = !profile.showreel;
   find("#play").onclick = () => openProject({
     title: "Showreel", video: profile.showreel, captions: profile.showreelCaptions
-  });
+  }, visible ? still.querySelector(".active") : null);
   find(".controls").hidden = !slides.length;
   still.disabled = !slides.length;
   if (!slides.length) return;
@@ -329,12 +363,14 @@ function startHome() {
   // Show a static backdrop if the MP4 is missing or motion is off.
   find(".backdrop").style.backgroundImage = 'url("' + (slides[0].preview || slides[0].cover) + '")';
   function show(number) {
+    const previous = grab(still.querySelector(".active"));
     index = (number + slides.length) % slides.length;
     const item = slides[index];
     [...still.children].forEach((image, i) => {
       image.classList.toggle("active", i === index);
       thumbs.children[i].setAttribute("aria-pressed", i === index);
     });
+    runCut(still, previous, still.children[index], item);
     still.setAttribute("aria-label", "Open " + item.title);
     find("#details").textContent = item.section + "  /  " + item.year;
     find("#title").textContent = item.title;
@@ -361,7 +397,7 @@ function startHome() {
   });
   find(".controls .prev").onclick = () => show(index - 1);
   find(".controls .next").onclick = () => show(index + 1);
-  find(".caption").onclick = still.onclick = () => openProject(slides[index]);
+  find(".caption").onclick = still.onclick = () => openProject(slides[index], still.querySelector(".active"));
 
   // Swiping changes the still. A vertical swipe scrolls normally.
   let start;
@@ -377,7 +413,7 @@ function startHome() {
   };
   show(0);
 
-  // Fit a longer name when the sidebar changes width.
+  // Keep long names inside the frame.
   const name = find("h1");
   function fitName() {
     name.style.fontSize = "";
@@ -398,7 +434,7 @@ document.addEventListener("keydown", e => {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   const step = e.key === "ArrowLeft" ? -1 : 1;
   if (viewer.open) stepProject(step);
-  else if (find("#navigation a[aria-current]").hash === "#home" && !document.body.classList.contains("drawer")) {
+  else if (find("#navigation a[aria-current]").hash === "#home") {
     find(step === 1 ? ".controls .next" : ".controls .prev").click();
   }
 });

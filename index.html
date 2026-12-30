@@ -5,56 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090a">
   <title>Celia Yang — Film &amp; Photography</title>
-  <link rel="icon" href="iris.svg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="iris.svg?v=cy1">
   <link rel="preload" href="fonts/MrDafoe.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="folder.css?v=5">
   <!-- Load the project info before using it. -->
-  <script defer src="portfolio.js?v=3"></script>
-  <script defer src="site.js?v=3"></script>
-  <script defer src="reel.js?v=3"></script>
-  <script defer src="letter.js?v=3"></script>
+  <script defer src="portfolio.js?v=5"></script>
+  <script defer src="cuts.js?v=5"></script>
+  <script defer src="site.js?v=5"></script>
+  <script defer src="reel.js?v=5"></script>
+  <script defer src="folder.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#home">Skip to portfolio</a>
-  <button id="openMenu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
-  </button>
-  <div id="shade" hidden></div>
-  <aside id="sidebar" aria-label="Portfolio navigation">
-    <div class="brand">
-      <a class="logo" href="#home" aria-label="Back to home"><img alt="" src="media/CY.jpg"></a>
-      <button id="toggle" aria-label="Collapse sidebar" aria-controls="navigation" aria-expanded="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2" y="3.5" width="20" height="17" rx="2.5"/><path d="M9 4v16M5.5 8v8"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Keep the icons when the sidebar is collapsed. -->
-    <nav id="navigation">
-      <a href="#home" aria-current="location" aria-label="Home" title="Home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z"/></svg>
-        <span>Home</span>
-      </a>
-      <a href="#works" aria-label="Works" title="Works">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="2"/><path d="M6 4v16M18 4v16M6 12h12M2 8h4m-4 4h4m-4 4h4m12-8h4m-4 4h4m-4 4h4"/></svg>
-        <span>Works</span>
-      </a>
-      <a href="#about" aria-label="About me" title="About me">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
-        <span>About me</span>
-      </a>
-      <a href="#connect" aria-label="Connect" title="Connect">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-        <span>Connect</span>
-      </a>
+  <header id="bar">
+    <a class="logo" href="#home" aria-label="Back to home"><img alt="" src="media/CY.jpg"></a>
+    <button id="toggle" aria-controls="navigation" aria-expanded="true" aria-label="Collapse menu">
+      <span></span><span></span>
+    </button>
+    <nav id="navigation" aria-label="Portfolio">
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#works">Works</a>
+      <a href="#about">About me</a>
+      <a href="#connect">Connect</a>
     </nav>
-
-    <div class="location">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-      <div><span id="city"></span><time id="clock"></time></div>
-    </div>
-  </aside>
+    <div class="location"><span id="city"></span><time id="clock"></time></div>
+  </header>
 
   <main>
     <section id="home" class="screen" aria-label="Home" tabindex="-1">
@@ -129,36 +105,72 @@
       </div>
     </section>
 
-    <section class="bio" id="about" tabindex="-1">
-      <figure>
-        <img id="portrait" alt="" loading="lazy">
-        <figcaption data-name></figcaption>
-      </figure>
-      <div class="intro">
-        <h2>About me</h2>
-        <p class="label" data-role></p>
-        <div id="story"></div>
-        <a href="#connect" class="label connect-link">Get in touch</a>
-      </div>
-    </section>
-    <!-- The page scroll controls how far the letter comes out. -->
-    <section id="connect" tabindex="-1">
-      <div class="desk">
-        <h2>Connect</h2>
-        <div class="envelope">
-          <div class="flap"></div>
-          <div class="paper">
-            <p id="note"></p>
-            <a id="email"></a>
-            <div id="socials"></div>
-            <span data-name></span>
+    <!-- Keep the tabs outside the cover so they work when it's shut. -->
+    <section id="about" aria-label="About me" tabindex="-1">
+      <div class="folder">
+        <nav class="tabs" aria-label="Folder pages">
+          <a href="#about" aria-current="page">About me</a>
+          <a href="#links">Links</a>
+          <a href="#connect">Contact</a>
+        </nav>
+
+        <div class="file">
+          <!-- The front and back rotate together. -->
+          <div class="hinge">
+            <button class="cover card" aria-label="Open folder" aria-expanded="false" aria-controls="papers">
+              <span class="binding" aria-hidden="true"></span>
+              <span class="file-label">
+                <span class="label-head"><span>Film &amp; Photography</span><span data-initials></span></span>
+                <span class="signature" data-name></span>
+                <span class="byline"><span data-role></span><span data-city></span></span>
+              </span>
+              <span class="archive-stamp" aria-hidden="true">Personal file</span>
+              <span class="pull">Open file <b>+</b></span>
+            </button>
+            <div class="inside card" inert>
+              <div class="negatives" aria-hidden="true"></div>
+              <figure>
+                <img id="portrait" alt="" loading="lazy">
+                <figcaption data-name></figcaption>
+              </figure>
+              <span class="fastener" aria-hidden="true"></span>
+            </div>
           </div>
-          <!-- Keep the front separate so the paper slides behind it. -->
-          <button class="pocket" aria-label="Open contact letter" aria-expanded="false">
-            <span class="seal" data-initials></span>
-          </button>
+
+          <!-- A single stack keeps the binding in place as pages change. -->
+          <div class="back card" id="papers" inert>
+            <div class="papers">
+              <div class="sheet">
+                <div class="filehead">
+                  <span data-role></span>
+                  <button id="shut" aria-label="Close folder">Close <span aria-hidden="true">×</span></button>
+                </div>
+                <div id="bio" class="page">
+                  <h2>About me</h2>
+                  <img class="small-photo" alt="" loading="lazy">
+                  <div id="story"></div>
+                  <a href="#connect">Get in touch</a>
+                </div>
+                <div id="links" class="page" hidden>
+                  <h2>Links</h2>
+                  <div id="socials"></div>
+                  <div class="references">
+                    <button id="watchReel">Showreel</button>
+                    <a href="#commercial">Commercial</a>
+                    <a href="#narrative">Narrative</a>
+                    <a href="#photography">Photography</a>
+                  </div>
+                </div>
+                <div id="connect" class="page" hidden>
+                  <h2>Contact</h2>
+                  <p id="note"></p>
+                  <a id="email"></a>
+                </div>
+                <div class="footnote"><span data-city></span><span data-initials></span></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="label hint">Scroll or tap the envelope to open</p>
       </div>
     </section>
   </main>
